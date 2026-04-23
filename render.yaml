@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: autoxabar
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python start.py
+    healthCheckPath: /health
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB
+        value: autoxabar
+      - key: INTERNAL_TOKEN
+        generateValue: true
+      - key: INTERNAL_BASE
+        value: http://localhost:8080
+      - key: STATUS_INTERVAL_SEC
+        value: "1800"
+      - key: WEB_APP_URL
+        sync: false
